@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Browse and manage ballet repertoire and production records."
+    >
+    <title>Ballet Atlas | Repertoire &amp; Productions</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+    <script
+        src="{{ url_for('static', filename='app.js') }}"
+        defer
+    ></script>
+</head>
+
+<body>
+    <!-- title -->
+    <header class="site-header">
+        <div class="header-content">
+            <a class="brand" href="/" aria-label="Ballet Atlas home">
+                <span class="brand-name">Ballet Atlas</span>
+            </a>
+
+            <div class="header-copy">
+                <h1>Ballet records</h1>
+                <p class="subtitle">
+                    Ballets, companies, dancers, productions, and casting.
+                </p>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- collection browser -->
+    <main>
+        <section
+            id="message"
+            class="message hidden"
+            role="status"
+            aria-live="polite"
+        ></section>
+
+        <section class="workspace" aria-labelledby="workspace-title">
+            <div class="workspace-intro">
+                <div>
+                    <h2 id="workspace-title">Records</h2>
+                </div>
+            </div>
+
+            <nav
+                id="entity-tabs"
+                class="entity-tabs"
+                role="tablist"
+                aria-label="Database collections"
+            ></nav>
+
+            <section class="collection-panel" aria-live="polite">
+                <div class="panel-heading">
+                    <div>
+                        <p id="entity-kicker" class="section-kicker"></p>
+                        <h3 id="entity-title"></h3>
+                        <p id="entity-description" class="panel-description"></p>
+                    </div>
+                    <div class="panel-actions">
+                        <p id="record-count" class="record-count"></p>
+                        <button
+                            id="edit-mode-button"
+                            class="button button-outline"
+                            type="button"
+                            aria-pressed="false"
+                        >
+                            Edit records
+                        </button>
+                        <button
+                            id="create-button"
+                            class="button button-primary hidden"
+                            type="button"
+                        >
+                            <span aria-hidden="true">+</span>
+                            Add record
+                        </button>
+                    </div>
+                </div>
+
+                <div class="toolbar">
+                    <label class="search-control" for="record-search">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input
+                            id="record-search"
+                            type="search"
+                            placeholder="Search this collection"
+                        >
+                    </label>
+                    <button
+                        id="refresh-button"
+                        class="button button-outline"
+                        type="button"
+                    >
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr id="table-head-row"></tr>
+                        </thead>
+                        <tbody id="record-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <!-- add and edit dialog -->
+    <dialog id="record-dialog" class="record-dialog">
+        <form id="record-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="section-kicker">Collection editor</p>
+                    <h2 id="dialog-title">Add record</h2>
+                </div>
+                <button
+                    id="close-dialog"
+                    class="icon-button"
+                    type="button"
+                    aria-label="Close editor"
+                >
+                    &times;
+                </button>
+            </div>
+            <div id="form-fields" class="form-fields"></div>
+            <div class="dialog-actions">
+                <button
+                    id="cancel-dialog"
+                    class="button button-outline"
+                    type="button"
+                >
+                    Cancel
+                </button>
+                <button class="button button-primary" type="submit">
+                    Save record
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+</body>
+</html>
