@@ -158,7 +158,6 @@ a finalized date before changing or deleting its Primary.
 
 - [API.md](./API.md) explains the server routes and their rules.
 - [DESIGN.md](./DESIGN.md) shows the database model and tables.
-- [AI_USAGE.md](./AI_USAGE.md) lists the project requirements and AI use.
 
 ## Run the tests
 
